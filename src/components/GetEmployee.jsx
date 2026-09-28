@@ -31,8 +31,9 @@ function GetEmployee() {
     setLoading(true);
     setEmployee(null);
 
-    axios
-      .get(`http://localhost:9999/getEmp/${employeeId}`)
+   axios.get(
+  `https://employee-portal-backend-a862.onrender.com/getEmp/${employeeId}`
+)
       .then((response) => {
         setEmployee(response.data);
       })

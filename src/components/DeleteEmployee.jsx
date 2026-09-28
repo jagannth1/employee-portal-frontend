@@ -18,8 +18,9 @@ function DeleteEmployee({ setRefresh }) {
 
     setLoading(true);
 
-    axios
-      .delete(`http://localhost:9999/delEmp/${eid}`)
+    axios.delete(
+  `https://employee-portal-backend-a862.onrender.com/delEmp/${eid}`
+)
       .then((response) => {
         console.log(response.data);
 

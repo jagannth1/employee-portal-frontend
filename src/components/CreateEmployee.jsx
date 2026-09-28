@@ -45,7 +45,7 @@ function CreateEmployee({ setRefresh }) {
     };
 
     axios
-      .post("http://localhost:9999/createEmp", employee)
+      .post("https://employee-portal-backend-a862.onrender.com/createEmp", employee)
       .then((response) => {
         console.log(response.data);
 

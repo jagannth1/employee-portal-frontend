@@ -21,8 +21,10 @@ function UpdateEmployee({ setRefresh }) {
   const [loadedEmployee, setLoadedEmployee] = useState(null);
 
   const fetchEmployees = () => {
-    axios
-      .get("http://localhost:9999/getEmpList")
+  
+      axios.get(
+  "https://employee-portal-backend-a862.onrender.com/getEmpList"
+)
       .then((response) => setEmployees(response.data))
       .catch((error) => console.log(error));
   };
@@ -39,8 +41,9 @@ function UpdateEmployee({ setRefresh }) {
 
     setLoading(true);
 
-    axios
-      .get(`http://localhost:9999/getEmp/${employeeId}`)
+   axios.get(
+  `https://employee-portal-backend-a862.onrender.com/getEmp/${employeeId}`
+)
       .then((response) => {
         const emp = response.data;
 
@@ -107,8 +110,10 @@ function UpdateEmployee({ setRefresh }) {
       state,
     };
 
-    axios
-      .put(`http://localhost:9999/updateEmp/${eid}`, employee)
+   axios.put(
+  `https://employee-portal-backend-a862.onrender.com/updateEmp/${eid}`,
+  employee
+)
       .then((response) => {
         console.log(response.data);
         alert("Employee Updated Successfully");

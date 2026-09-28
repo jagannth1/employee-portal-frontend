@@ -14,7 +14,7 @@ function EmployeeList({ refresh }) {
 
   const fetchEmployees = () => {
     axios
-      .get("http://localhost:9999/getEmpList")
+      .get("https://employee-portal-backend-a862.onrender.com/getEmpList")
       .then((response) => setEmployees(response.data))
       .catch((error) => console.log(error));
   };
