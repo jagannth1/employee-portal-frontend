@@ -2078,3 +2078,263 @@ td.action-buttons {
     width: 100%;
   }
 }
+
+
+/* ===== Hamburger Menu ===== */
+
+/* Laptop: Hide menu button */
+.menu-toggle {
+  display: none;
+}
+
+/* Mobile Navbar */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+    margin: 0;
+  }
+
+  /* Three-line menu button */
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: white;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .menu-toggle:hover {
+    background: #123e60;
+    opacity: 1;
+  }
+
+  /* Hide navbar by default */
+  .header .navbar {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    padding: 8px 0 0;
+  }
+
+  /* Show navbar when menu is open */
+  .header .navbar.open {
+    display: flex;
+  }
+
+  .header .navbar a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 12px;
+    font-size: 16px;
+    border-radius: 6px;
+  }
+
+  .header .navbar a::after {
+    display: none;
+  }
+
+  .header .navbar a.active {
+    background: #123e60;
+    color: #38bdf8;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    position: relative;
+    z-index: 1000;
+  }
+
+  .header .navbar.open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #0b2545;
+    z-index: 1001;
+  }
+}
+
+/* ===== Mobile Heading and Button Size ===== */
+@media (max-width: 600px) {
+  .page-container h2 {
+    font-size: 22px;
+  }
+
+  .page-container h3 {
+    font-size: 18px;
+  }
+
+  .page-container button {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}
+
+/* ===== Compact Create Form on Mobile ===== */
+@media (max-width: 600px) {
+  .create-form-card {
+    padding: 14px;
+  }
+
+  .create-form-card h3 {
+    margin-bottom: 18px;
+  }
+
+  .create-form-grid {
+    gap: 14px;
+  }
+
+  .create-field label {
+    margin-bottom: 6px;
+  }
+
+  .create-form-actions {
+    margin-top: 20px;
+  }
+}
+
+/* ===== Compact Update Form on Mobile ===== */
+@media (max-width: 600px) {
+  .update-form-card,
+  .update-list-card {
+    padding: 14px;
+  }
+
+  .update-form-grid {
+    gap: 14px;
+  }
+
+  .update-form-actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  .update-form-actions button {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+/* ===== Compact Delete Form on Mobile ===== */
+@media (max-width: 600px) {
+  .delete-form-card {
+    padding: 14px;
+  }
+
+  .delete-form-actions {
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .delete-form-actions button {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .delete-confirm-card {
+    padding: 18px 14px;
+  }
+}
+
+/* ===== Compact Employee List on Mobile ===== */
+@media (max-width: 600px) {
+  .employee-card {
+    padding: 12px;
+  }
+
+  .employee-toolbar {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .employee-heading {
+    gap: 12px;
+  }
+
+  .employee-heading-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+  }
+
+  .employee-heading h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .employee-heading p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .employee-controls {
+    gap: 10px;
+  }
+
+  .search-box,
+  .city-filter {
+    height: 44px;
+  }
+
+  .refresh-btn {
+    height: 46px;
+    font-size: 14px;
+  }
+}
+
+/* ===== Mobile Pagination ===== */
+@media (max-width: 600px) {
+  .pagination {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .pagination-info {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .pagination-actions {
+    gap: 8px;
+  }
+
+  .page-btn,
+  .page-number {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .rows-selector {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .rows-selector select {
+    min-width: 65px;
+    height: 38px;
+    font-size: 13px;
+  }
+}

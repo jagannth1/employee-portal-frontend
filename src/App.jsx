@@ -5,6 +5,8 @@ import {
   CirclePlus,
   Pencil,
   Trash2,
+  Menu,
+  X,
 } from "lucide-react";
 
 import EmployeeList from "./components/EmployeeList";
@@ -18,6 +20,9 @@ import { useState } from "react";
 
 function App() {
   const [refresh, setRefresh] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <BrowserRouter>
@@ -25,23 +30,32 @@ function App() {
         <header className="header">
           <h1>⚛ Employee Portal</h1>
 
-          <nav className="navbar">
-            <NavLink to="/" end>
+          <button
+            className="menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+
+          <nav className={`navbar ${menuOpen ? "open" : ""}`}>
+            <NavLink to="/" end onClick={closeMenu}>
               <House size={21} />
               <span>Home</span>
             </NavLink>
 
-            <NavLink to="/create">
+            <NavLink to="/create" onClick={closeMenu}>
               <CirclePlus size={21} />
               <span>Create</span>
             </NavLink>
 
-            <NavLink to="/updateEmp">
+            <NavLink to="/updateEmp" onClick={closeMenu}>
               <Pencil size={21} />
               <span>Update</span>
             </NavLink>
 
-            <NavLink to="/delEmp">
+            <NavLink to="/delEmp" onClick={closeMenu}>
               <Trash2 size={21} />
               <span>Delete</span>
             </NavLink>
