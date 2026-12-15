@@ -7,6 +7,7 @@ import {
   Trash2,
   Menu,
   X,
+  UsersRound
 } from "lucide-react";
 
 import EmployeeList from "./components/EmployeeList";
@@ -28,7 +29,10 @@ function App() {
     <BrowserRouter>
       <div className="app">
         <header className="header">
-          <h1>⚛ Employee Portal</h1>
+          <div className="brand-logo">
+  <UsersRound size={30} strokeWidth={2.5} />
+  <h1>EmpOrbit</h1>
+</div>
 
           <button
             className="menu-toggle"

@@ -54,10 +54,26 @@ function CreateEmployee({ setRefresh }) {
         setRefresh((prev) => prev + 1);
         navigate("/");
       })
-      .catch((error) => {
-        console.log(error);
-        alert("Error creating employee");
-      });
+     .catch((error) => {
+  console.log("Error:", error);
+
+  if (error.response) {
+    console.log("Response Status:", error.response.status);
+    console.log("Response Data:", error.response.data);
+
+    alert("Backend Error: " + error.response.status);
+  } 
+  else if (error.request) {
+    console.log("No response from backend:", error.request);
+
+    alert("Backend is not responding");
+  } 
+  else {
+    console.log("Error Message:", error.message);
+
+    alert(error.message);
+  }
+});
   };
 
   return (

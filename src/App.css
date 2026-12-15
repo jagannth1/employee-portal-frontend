@@ -2338,3 +2338,22 @@ td.action-buttons {
     font-size: 13px;
   }
 }
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.brand-logo svg {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px;
+  border-radius: 10px;
+  box-sizing: content-box;
+}
+
+.brand-logo h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
