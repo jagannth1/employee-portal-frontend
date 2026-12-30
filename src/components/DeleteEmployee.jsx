@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+// import axios from "axios";
+import api from "../api/axiosConfig";
 
 function DeleteEmployee({ setRefresh }) {
   const { id } = useParams();
@@ -18,9 +19,10 @@ function DeleteEmployee({ setRefresh }) {
 
     setLoading(true);
 
-    axios.delete(
-  `https://employee-portal-backend-a862.onrender.com/delEmp/${eid}`
-)
+//     axios.delete(
+//   `https://employee-portal-backend-a862.onrender.com/delEmp/${eid}`
+// )
+api.get(`/getEmp/${employeeId}`)
       .then((response) => {
         console.log(response.data);
 

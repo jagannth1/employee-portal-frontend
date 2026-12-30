@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+// import axios from "axios";
+import api from "../api/axiosConfig"
 import {
   UserPlus,
   UserRound,
@@ -44,8 +45,9 @@ function CreateEmployee({ setRefresh }) {
       state: state.trim(),
     };
 
-    axios
-      .post("https://employee-portal-backend-a862.onrender.com/createEmp", employee)
+    // axios
+    //   .post("https://employee-portal-backend-a862.onrender.com/createEmp", employee)
+    api.post("/createEmp", employee)
       .then((response) => {
         console.log(response.data);
 

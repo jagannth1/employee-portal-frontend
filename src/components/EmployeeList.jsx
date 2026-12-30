@@ -1,9 +1,8 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../api/axiosConfig";
 
-function EmployeeList({ refresh }) {
+function EmployeeList({ refresh, isAdmin }) {
   const [employees, setEmployees] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
@@ -13,8 +12,8 @@ function EmployeeList({ refresh }) {
   const navigate = useNavigate();
 
   const fetchEmployees = () => {
-    axios
-      .get("https://employee-portal-backend-a862.onrender.com/getEmpList")
+    api
+      .get("/getEmpList")
       .then((response) => setEmployees(response.data))
       .catch((error) => console.log(error));
   };
@@ -88,7 +87,11 @@ function EmployeeList({ refresh }) {
 
           <div>
             <h2>Employee List (Get All)</h2>
-            <p>Manage and view all employees in the system</p>
+            <p>
+              {isAdmin
+                ? "Manage and view all employees in the system"
+                : "Browse employee directory (Login as Admin to edit or add records)"}
+            </p>
           </div>
         </div>
 
@@ -160,23 +163,27 @@ function EmployeeList({ refresh }) {
                       View
                     </button>
 
-                    <button
-                      className="update-btn"
-                      onClick={() =>
-                        navigate(`/updateEmp/${employee.eid}`)
-                      }
-                    >
-                      Edit
-                    </button>
+                    {isAdmin && (
+                      <>
+                        <button
+                          className="update-btn"
+                          onClick={() =>
+                            navigate(`/updateEmp/${employee.eid}`)
+                          }
+                        >
+                          Edit
+                        </button>
 
-                    <button
-                      className="delete-btn"
-                      onClick={() =>
-                        navigate(`/delEmp/${employee.eid}`)
-                      }
-                    >
-                      Delete
-                    </button>
+                        <button
+                          className="delete-btn"
+                          onClick={() =>
+                            navigate(`/delEmp/${employee.eid}`)
+                          }
+                        >
+                          Delete
+                        </button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))

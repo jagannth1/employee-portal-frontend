@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+// import axios from "axios";
+import api from "../api/axiosConfig";
 import { Search, Pencil, RotateCcw, UserRound, List } from "lucide-react";
 
 function UpdateEmployee({ setRefresh }) {
@@ -22,9 +23,10 @@ function UpdateEmployee({ setRefresh }) {
 
   const fetchEmployees = () => {
   
-      axios.get(
-  "https://employee-portal-backend-a862.onrender.com/getEmpList"
-)
+//       axios.get(
+//   "https://employee-portal-backend-a862.onrender.com/getEmpList"
+// )
+api.get("/getEmpList")
       .then((response) => setEmployees(response.data))
       .catch((error) => console.log(error));
   };
@@ -41,9 +43,10 @@ function UpdateEmployee({ setRefresh }) {
 
     setLoading(true);
 
-   axios.get(
-  `https://employee-portal-backend-a862.onrender.com/getEmp/${employeeId}`
-)
+//    axios.get(
+//   `https://employee-portal-backend-a862.onrender.com/getEmp/${employeeId}`
+// )
+api.get(`/getEmp/${employeeId}`)
       .then((response) => {
         const emp = response.data;
 
@@ -110,10 +113,11 @@ function UpdateEmployee({ setRefresh }) {
       state,
     };
 
-   axios.put(
-  `https://employee-portal-backend-a862.onrender.com/updateEmp/${eid}`,
-  employee
-)
+//    axios.put(
+//   `https://employee-portal-backend-a862.onrender.com/updateEmp/${eid}`,
+//   employee
+// )
+api.put(`/updateEmp/${eid}`, employee)
       .then((response) => {
         console.log(response.data);
         alert("Employee Updated Successfully");
