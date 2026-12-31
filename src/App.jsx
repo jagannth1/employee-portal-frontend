@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import {
-  House,
-  CirclePlus,
+  LayoutDashboard,
+  Users,
+  UserPlus,
   Pencil,
   Trash2,
   Menu,
@@ -51,161 +52,169 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="app">
-        <header className="header">
-          <h1>⚛ Employee Portal</h1>
+      <div className="dashboard-layout">
+        {/* Left Dark Sidebar */}
+        <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
+          <div className="sidebar-brand">
+  <span className="brand-logo">
+    <Users size={22} />
+  </span>
+  <span>Employee Portal</span>
+</div>
 
-          <button
-            className="menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
-
-          <nav className={`navbar ${menuOpen ? "open" : ""}`}>
+          <nav className="sidebar-nav">
             <NavLink to="/" end onClick={closeMenu}>
-              <House size={21} />
-              <span>Home</span>
+              <LayoutDashboard size={19} />
+              <span>Dashboard</span>
+            </NavLink>
+
+            <NavLink to="/" onClick={closeMenu}>
+              <Users size={19} />
+              <span>Employee Directory</span>
             </NavLink>
 
             {isAdmin && (
               <>
                 <NavLink to="/create" onClick={closeMenu}>
-                  <CirclePlus size={21} />
-                  <span>Create</span>
+                  <UserPlus size={19} />
+                  <span>Add Employee</span>
                 </NavLink>
 
                 <NavLink to="/updateEmp" onClick={closeMenu}>
-                  <Pencil size={21} />
-                  <span>Update</span>
+                  <Pencil size={19} />
+                  <span>Update Employee</span>
                 </NavLink>
 
                 <NavLink to="/delEmp" onClick={closeMenu}>
-                  <Trash2 size={21} />
-                  <span>Delete</span>
+                  <Trash2 size={19} />
+                  <span>Delete Employee</span>
                 </NavLink>
               </>
             )}
+          </nav>
 
+          <div className="sidebar-footer">
             {!isAdmin ? (
-              <NavLink to="/login" onClick={closeMenu}>
-                <LogIn size={21} />
+              <NavLink to="/login" className="sidebar-auth-btn login" onClick={closeMenu}>
+                <LogIn size={18} />
                 <span>Admin Login</span>
               </NavLink>
             ) : (
               <button
                 type="button"
+                className="sidebar-auth-btn logout"
                 onClick={handleLogout}
-                style={{
-                  background: "rgba(239, 68, 68, 0.15)",
-                  color: "#fff",
-                  border: "1px solid rgba(255,255,255,0.25)",
-                  borderRadius: "8px",
-                  padding: "8px 14px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  cursor: "pointer",
-                  fontWeight: 600,
-                }}
               >
-                <LogOut size={19} />
+                <LogOut size={18} />
                 <span>Logout</span>
               </button>
             )}
-          </nav>
-        </header>
+          </div>
+        </aside>
 
-        <main className="page-container">
-          {isAdmin && (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                background: "#ecfdf5",
-                color: "#065f46",
-                padding: "8px 16px",
-                borderRadius: "8px",
-                marginBottom: "16px",
-                fontSize: "0.9rem",
-                fontWeight: 600,
-              }}
-            >
-              <ShieldCheck size={18} />
-              <span>Admin Mode Active — Full CRUD permissions enabled</span>
+        {/* Right Main Area */}
+        <div className="main-wrapper">
+          <header className="topbar">
+            <div className="topbar-left">
+              <button
+                className="menu-toggle"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Toggle menu"
+              >
+                {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+              <span className="topbar-title">Dashboard</span>
             </div>
-          )}
 
-          <Routes>
-            {/* Public Routes (Visitors & Admin) */}
-            <Route
-              path="/"
-              element={
-                <EmployeeList
-                  refresh={refresh}
-                  setRefresh={setRefresh}
-                  isAdmin={isAdmin}
-                />
-              }
-            />
+            <div className="topbar-right">
+              {isAdmin ? (
+                <div className="status-badge admin">
+                  <ShieldCheck size={16} />
+                  <span>Admin Mode Active</span>
+                </div>
+              ) : (
+                <div className="status-badge visitor">
+                  <span>Visitor Mode (Read Only)</span>
+                </div>
+              )}
+              <div className="admin-profile">
+                <div className="profile-avatar">
+                  {isAdmin ? "A" : "V"}
+                </div>
+                <span className="profile-name">
+                  {isAdmin ? "Admin" : "Guest"}
+                </span>
+              </div>
+            </div>
+          </header>
 
-            <Route path="/getEmp/:id" element={<GetEmployee />} />
+          <main className="page-container">
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <EmployeeList
+                    refresh={refresh}
+                    setRefresh={setRefresh}
+                    isAdmin={isAdmin}
+                  />
+                }
+              />
 
-            <Route
-              path="/login"
-              element={<AdminLogin onLoginSuccess={syncAuthState} />}
-            />
+              <Route path="/getEmp/:id" element={<GetEmployee />} />
 
-            {/* Protected Admin-Only Routes */}
-            <Route
-              path="/create"
-              element={
-                <ProtectedRoute isAdmin={isAdmin}>
-                  <CreateEmployee setRefresh={setRefresh} />
-                </ProtectedRoute>
-              }
-            />
+              <Route
+                path="/login"
+                element={<AdminLogin onLoginSuccess={syncAuthState} />}
+              />
 
-            <Route
-              path="/updateEmp"
-              element={
-                <ProtectedRoute isAdmin={isAdmin}>
-                  <UpdateEmployee setRefresh={setRefresh} />
-                </ProtectedRoute>
-              }
-            />
+              <Route
+                path="/create"
+                element={
+                  <ProtectedRoute isAdmin={isAdmin}>
+                    <CreateEmployee setRefresh={setRefresh} />
+                  </ProtectedRoute>
+                }
+              />
 
-            <Route
-              path="/updateEmp/:id"
-              element={
-                <ProtectedRoute isAdmin={isAdmin}>
-                  <UpdateEmployee setRefresh={setRefresh} />
-                </ProtectedRoute>
-              }
-            />
+              <Route
+                path="/updateEmp"
+                element={
+                  <ProtectedRoute isAdmin={isAdmin}>
+                    <UpdateEmployee setRefresh={setRefresh} />
+                  </ProtectedRoute>
+                }
+              />
 
-            <Route
-              path="/delEmp"
-              element={
-                <ProtectedRoute isAdmin={isAdmin}>
-                  <DeleteEmployee setRefresh={setRefresh} />
-                </ProtectedRoute>
-              }
-            />
+              <Route
+                path="/updateEmp/:id"
+                element={
+                  <ProtectedRoute isAdmin={isAdmin}>
+                    <UpdateEmployee setRefresh={setRefresh} />
+                  </ProtectedRoute>
+                }
+              />
 
-            <Route
-              path="/delEmp/:id"
-              element={
-                <ProtectedRoute isAdmin={isAdmin}>
-                  <DeleteEmployee setRefresh={setRefresh} />
-                </ProtectedRoute>
-              }
-            />
-          </Routes>
-        </main>
+              <Route
+                path="/delEmp"
+                element={
+                  <ProtectedRoute isAdmin={isAdmin}>
+                    <DeleteEmployee setRefresh={setRefresh} />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/delEmp/:id"
+                element={
+                  <ProtectedRoute isAdmin={isAdmin}>
+                    <DeleteEmployee setRefresh={setRefresh} />
+                  </ProtectedRoute>
+                }
+              />
+            </Routes>
+          </main>
+        </div>
       </div>
     </BrowserRouter>
   );

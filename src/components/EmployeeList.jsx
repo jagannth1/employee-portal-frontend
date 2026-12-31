@@ -1,5 +1,17 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  Users,
+  MapPin,
+  IndianRupee,
+  TrendingUp,
+  Search,
+  RefreshCw,
+  Plus,
+  Eye,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 import api from "../api/axiosConfig";
 
 function EmployeeList({ refresh, isAdmin }) {
@@ -23,25 +35,28 @@ function EmployeeList({ refresh, isAdmin }) {
   }, [refresh]);
 
   const cities = [
-    ...new Set(
-      employees
-        .map((employee) => employee.city)
-        .filter(Boolean)
-    ),
+    ...new Set(employees.map((emp) => emp.city).filter(Boolean)),
   ];
+
+  const totalEmployees = employees.length;
+  const avgSalary =
+    totalEmployees > 0
+      ? Math.round(
+          employees.reduce((sum, emp) => sum + Number(emp.salary || 0), 0) /
+            totalEmployees
+        )
+      : 0;
+  const maxSalary =
+    totalEmployees > 0
+      ? Math.max(...employees.map((emp) => Number(emp.salary || 0)))
+      : 0;
 
   const filteredEmployees = employees.filter((employee) => {
     const searchText = search.toLowerCase().trim();
-
     const matchesSearch =
       String(employee.eid).toLowerCase().includes(searchText) ||
-      String(employee.ename || "")
-        .toLowerCase()
-        .includes(searchText);
-
-    const matchesCity =
-      !selectedCity || employee.city === selectedCity;
-
+      String(employee.ename || "").toLowerCase().includes(searchText);
+    const matchesCity = !selectedCity || employee.city === selectedCity;
     return matchesSearch && matchesCity;
   });
 
@@ -49,28 +64,11 @@ function EmployeeList({ refresh, isAdmin }) {
     1,
     Math.ceil(filteredEmployees.length / rowsPerPage)
   );
-
   const startIndex = (currentPage - 1) * rowsPerPage;
-
   const currentEmployees = filteredEmployees.slice(
     startIndex,
     startIndex + rowsPerPage
   );
-
-  const handleSearch = (value) => {
-    setSearch(value);
-    setCurrentPage(1);
-  };
-
-  const handleCityChange = (value) => {
-    setSelectedCity(value);
-    setCurrentPage(1);
-  };
-
-  const handleRowsChange = (value) => {
-    setRowsPerPage(Number(value));
-    setCurrentPage(1);
-  };
 
   const handleRefresh = () => {
     fetchEmployees();
@@ -80,36 +78,94 @@ function EmployeeList({ refresh, isAdmin }) {
   };
 
   return (
-    <div className="card employee-card">
-      <div className="employee-toolbar">
-        <div className="employee-heading">
-          <div className="employee-heading-icon">👥</div>
-
+    <div className="dashboard-content">
+      {/* KPI Summary Cards */}
+      <div className="kpi-grid">
+        <div className="kpi-card">
+          <div className="kpi-icon blue">
+            <Users size={22} />
+          </div>
           <div>
-            <h2>Employee List (Get All)</h2>
-            <p>
-              {isAdmin
-                ? "Manage and view all employees in the system"
-                : "Browse employee directory (Login as Admin to edit or add records)"}
-            </p>
+            <p className="kpi-label">Total Employees</p>
+            <h3 className="kpi-value">{totalEmployees}</h3>
           </div>
         </div>
 
-        <div className="employee-controls">
-          <div className="search-box">
-            <span>🔍</span>
+        <div className="kpi-card">
+          <div className="kpi-icon purple">
+            <MapPin size={22} />
+          </div>
+          <div>
+            <p className="kpi-label">Cities Covered</p>
+            <h3 className="kpi-value">{cities.length}</h3>
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-icon green">
+            <IndianRupee size={22} />
+          </div>
+          <div>
+            <p className="kpi-label">Average Salary</p>
+            <h3 className="kpi-value">₹{avgSalary.toLocaleString("en-IN")}</h3>
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-icon orange">
+            <TrendingUp size={22} />
+          </div>
+          <div>
+            <p className="kpi-label">Highest Salary</p>
+            <h3 className="kpi-value">₹{maxSalary.toLocaleString("en-IN")}</h3>
+          </div>
+        </div>
+      </div>
+
+      {/* Employee Directory Card */}
+      <div className="directory-card">
+        <div className="directory-header">
+          <div>
+            <h2>Employee Directory</h2>
+            <p>
+              {filteredEmployees.length} total{" "}
+              {filteredEmployees.length === 1 ? "employee" : "employees"}
+            </p>
+          </div>
+
+          {isAdmin && (
+            <button
+              className="btn-primary"
+              onClick={() => navigate("/create")}
+            >
+              <Plus size={18} />
+              Create Employee
+            </button>
+          )}
+        </div>
+
+        {/* Search & Filter Toolbar */}
+        <div className="directory-toolbar">
+          <div className="search-input-wrap">
+            <Search size={17} />
             <input
               type="text"
               placeholder="Search by name or ID..."
               value={search}
-              onChange={(e) => handleSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setCurrentPage(1);
+              }}
             />
           </div>
 
           <select
-            className="city-filter"
+            className="filter-select"
             value={selectedCity}
-            onChange={(e) => handleCityChange(e.target.value)}
+            onChange={(e) => {
+              setSelectedCity(e.target.value);
+              setCurrentPage(1);
+            }}
           >
             <option value="">All Cities</option>
             {cities.map((city) => (
@@ -119,131 +175,123 @@ function EmployeeList({ refresh, isAdmin }) {
             ))}
           </select>
 
-          <button
-            className="refresh-btn"
-            onClick={handleRefresh}
-          >
-            🔄 Refresh
+          <button className="btn-secondary" onClick={handleRefresh}>
+            <RefreshCw size={16} />
+            Refresh
           </button>
         </div>
-      </div>
 
-      <div className="table-wrapper">
-        <table className="employee-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Salary</th>
-              <th>Age</th>
-              <th>City</th>
-              <th>State</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {currentEmployees.length > 0 ? (
-              currentEmployees.map((employee) => (
-                <tr key={employee.eid}>
-                  <td>{employee.eid}</td>
-                  <td>{employee.ename}</td>
-                  <td>{employee.salary}</td>
-                  <td>{employee.age}</td>
-                  <td>{employee.city}</td>
-                  <td>{employee.state}</td>
-
-                  <td className="action-buttons">
-                    <button
-                      className="get-btn"
-                      onClick={() =>
-                        navigate(`/getEmp/${employee.eid}`)
-                      }
-                    >
-                      View
-                    </button>
-
-                    {isAdmin && (
-                      <>
+        {/* Data Table */}
+        <div className="table-wrapper">
+          <table className="modern-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Employee Name</th>
+                <th>Salary</th>
+                <th>Age</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentEmployees.length > 0 ? (
+                currentEmployees.map((emp) => (
+                  <tr key={emp.eid}>
+                    <td className="id-cell">#{emp.eid}</td>
+                    <td>
+                      <div className="emp-name-cell">
+                        <div className="emp-avatar">
+                          {(emp.ename || "E").charAt(0).toUpperCase()}
+                        </div>
+                        <span>{emp.ename}</span>
+                      </div>
+                    </td>
+                    <td className="salary-cell">
+                      ₹{Number(emp.salary || 0).toLocaleString("en-IN")}
+                    </td>
+                    <td>{emp.age}</td>
+                    <td>
+                      <span className="city-chip">{emp.city}</span>
+                    </td>
+                    <td>{emp.state}</td>
+                    <td>
+                      <div className="action-group">
                         <button
-                          className="update-btn"
-                          onClick={() =>
-                            navigate(`/updateEmp/${employee.eid}`)
-                          }
+                          className="action-btn view"
+                          onClick={() => navigate(`/getEmp/${emp.eid}`)}
                         >
-                          Edit
+                          <Eye size={14} /> View
                         </button>
-
-                        <button
-                          className="delete-btn"
-                          onClick={() =>
-                            navigate(`/delEmp/${employee.eid}`)
-                          }
-                        >
-                          Delete
-                        </button>
-                      </>
-                    )}
+                        {isAdmin && (
+                          <>
+                            <button
+                              className="action-btn edit"
+                              onClick={() => navigate(`/updateEmp/${emp.eid}`)}
+                            >
+                              <Pencil size={14} /> Edit
+                            </button>
+                            <button
+                              className="action-btn delete"
+                              onClick={() => navigate(`/delEmp/${emp.eid}`)}
+                            >
+                              <Trash2 size={14} /> Delete
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="7" className="empty-state">
+                    No employees found
                   </td>
                 </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="7" className="empty-message">
-                  No Employees Found
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="pagination">
-        <div className="pagination-info">
-          Showing{" "}
-          {filteredEmployees.length === 0 ? 0 : startIndex + 1} to{" "}
-          {Math.min(
-            startIndex + rowsPerPage,
-            filteredEmployees.length
-          )}{" "}
-          of {filteredEmployees.length} employees
+              )}
+            </tbody>
+          </table>
         </div>
 
-        <div className="pagination-actions">
-          <button
-            className="page-btn"
-            disabled={currentPage === 1}
-            onClick={() =>
-              setCurrentPage((page) => page - 1)
-            }
-          >
-            ‹
-          </button>
+        {/* Pagination */}
+        <div className="pagination-bar">
+          <span className="pagination-info">
+            Showing {filteredEmployees.length === 0 ? 0 : startIndex + 1} to{" "}
+            {Math.min(startIndex + rowsPerPage, filteredEmployees.length)} of{" "}
+            {filteredEmployees.length} employees
+          </span>
 
-          <span className="page-number">{currentPage}</span>
-
-          <button
-            className="page-btn"
-            disabled={currentPage >= totalPages}
-            onClick={() =>
-              setCurrentPage((page) => page + 1)
-            }
-          >
-            ›
-          </button>
-        </div>
-
-        <div className="rows-selector">
-          <label htmlFor="rowsPerPage">Rows per page:</label>
+          <div className="pagination-controls">
+            <button
+              className="page-btn"
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage((p) => p - 1)}
+            >
+              ‹
+            </button>
+            <span className="page-active">{currentPage}</span>
+            <button
+              className="page-btn"
+              disabled={currentPage >= totalPages}
+              onClick={() => setCurrentPage((p) => p + 1)}
+            >
+              ›
+            </button>
+          </div>
 
           <select
-            id="rowsPerPage"
+            className="rows-select"
             value={rowsPerPage}
-            onChange={(e) => handleRowsChange(e.target.value)}
+            onChange={(e) => {
+              setRowsPerPage(Number(e.target.value));
+              setCurrentPage(1);
+            }}
           >
-            <option value="5">5</option>
-            <option value="10">10</option>
-            <option value="20">20</option>
+            <option value="5">5 / page</option>
+            <option value="10">10 / page</option>
+            <option value="20">20 / page</option>
           </select>
         </div>
       </div>
