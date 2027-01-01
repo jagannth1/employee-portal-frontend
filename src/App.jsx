@@ -59,7 +59,7 @@ function App() {
   <span className="brand-logo">
     <Users size={22} />
   </span>
-  <span>Employee Portal</span>
+  <span>EmpOrbit</span>
 </div>
 
           <nav className="sidebar-nav">
