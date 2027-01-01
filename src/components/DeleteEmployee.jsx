@@ -22,7 +22,8 @@ function DeleteEmployee({ setRefresh }) {
 //     axios.delete(
 //   `https://employee-portal-backend-a862.onrender.com/delEmp/${eid}`
 // )
-api.get(`/getEmp/${employeeId}`)
+api
+      .delete(`/delEmp/${eid}`)
       .then((response) => {
         console.log(response.data);
 
