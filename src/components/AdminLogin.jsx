@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Lock, User, LogIn, ArrowLeft, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import api from "../api/axiosConfig";
 
 function AdminLogin({ onLoginSuccess }) {
@@ -10,6 +11,7 @@ function AdminLogin({ onLoginSuccess }) {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -99,14 +101,35 @@ function AdminLogin({ onLoginSuccess }) {
               <label htmlFor="admin-password">Password</label>
               <div className="create-input-wrap">
                 <Lock size={18} />
-                <input
-                  id="admin-password"
-                  type="password"
-                  placeholder="Enter admin password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                />
+                <div style={{ position: "relative", display: "flex", alignItems: "center", width: "100%", flex: 1 }}>
+  <input
+    id="admin-password"
+    type={showPassword ? "text" : "password"}
+    placeholder="Enter admin password"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    autoComplete="current-password"
+    style={{ width: "100%", paddingRight: "42px" }}
+  />
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    aria-label={showPassword ? "Hide password" : "Show password"}
+    style={{
+      position: "absolute",
+      right: "10px",
+      background: "none",
+      border: "none",
+      cursor: "pointer",
+      color: "#6b7280",
+      display: "flex",
+      alignItems: "center",
+      padding: "4px",
+    }}
+  >
+    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+  </button>
+</div>
               </div>
             </div>
           </div>
