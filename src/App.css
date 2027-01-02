@@ -2883,3 +2883,41 @@ body {
     padding: 16px;
   }
 }
+/* Mobile Responsive Topbar Fix */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .topbar-left {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .topbar-title {
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  .topbar-right {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Green/Gray badge ko gol/3-line hone se rokta hai */
+  .status-badge {
+    white-space: nowrap;
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Mobile par "Admin" / "Guest" text chhupa dega, sirf A / V circle dikhega */
+  .profile-name {
+    display: none;
+  }
+}
