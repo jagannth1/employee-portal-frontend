@@ -130,11 +130,11 @@ function App() {
               {isAdmin ? (
                 <div className="status-badge admin">
                   <ShieldCheck size={16} />
-                  <span>Admin Mode Active</span>
+                  <span>Admin Mode</span>
                 </div>
               ) : (
                 <div className="status-badge visitor">
-                  <span>Visitor Mode (Read Only)</span>
+                  <span>Visitor Mode</span>
                 </div>
               )}
               <div className="admin-profile">
